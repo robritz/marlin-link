@@ -2,7 +2,7 @@
 <!--
   Spotify linking for MarlinOS watches. Spotify only sends a sign-in back to an
   https page, not to a watch on your WiFi, so it comes here first and this page
-  passes it on to the watch, whose address is in `state` ("<ip>~<nonce>").
+  passes it on to the watch, whose address is in `state` ("<ip>_<nonce>").
   Only private (home network) addresses are accepted. The code is useless
   without the secret the watch kept, so this page never sees anything that
   could sign in. Host it anywhere over https (GitHub Pages: see README.md).
@@ -40,7 +40,7 @@
     return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
   }
 
-  const [ip, nonce] = (q.get("state") || "").split("~");
+  const [ip, nonce] = (q.get("state") || "").split("_");
   if (!q.has("state")) {
     show("Link Spotify to your watch",
          "Start on the watch: open Now Playing, tap Link Spotify and scan the QR code with this phone.");
